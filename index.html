@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>(In)Completeness overview</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <span class="topbar-logo">MapGaps</span>
+    <div class="topbar-sep"></div>
+    <span class="topbar-sub">(In)Completeness overview</span>
+    <div class="topbar-right" id="collectionChips"></div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <span class="sidebar-section-label">Levels</span>
+    <div class="nav-item active" data-target="level-1">
+      <span class="level-num" style="font-size:9px">1</span>
+      Collection Overview
+    </div>
+    <div class="nav-item" data-target="level-2">
+      <span class="level-num" style="background:var(--muted);font-size:9px">2</span>
+      Uncertainty Types
+    </div>
+
+    <span class="sidebar-section-label" style="margin-top:8px">Collections</span>
+    <div id="collectionNavItems"></div>
+
+    <span class="sidebar-section-label" style="margin-top:8px">Help</span>
+    <div class="nav-item">
+      <div class="nav-dot"></div>
+      Taxonomy Guide
+    </div>
+    <div class="nav-item">
+      <div class="nav-dot"></div>
+      Glossary
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="upload-btn" id="uploadBtn">↑ Upload JSON collection</button>
+      <input type="file" id="uploadInput" accept=".json,.jsonld,application/json,application/ld+json" style="display:none">
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div>
+        <div class="page-title">(in)completeness <em>overview</em></div>
+        <div class="page-meta" id="pageMeta"></div>
+      </div>
+      <div class="collection-tag" id="activeCollectionTag"></div>
+    </div>
+
+    <div class="wireframe-note">
+      ⬡ Prototype — mock uncertainty data. Click any bar in the barcode chart to inspect that record below.
+    </div>
+
+    <!-- LEVEL 1 -->
+    <div class="l1-grid" id="level-1">
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">Check your collection incompleteness level <em>Each cell = one record · colour = degree of incompleteness · click to inspect</em></div>
+          <input type="text" id="bcSearch" class="bc-search" placeholder="Search by item ID…">
+        </div>
+        <div class="barcode-wrap">
+          <div class="barcode-chart" id="barcode"></div>
+          <div class="bar-tooltip" id="barTooltip" style="display: none;"></div>
+        </div>
+        <div class="reading-key reading-key--inline">
+          <span class="reading-key-label">Degree of incompleteness</span>
+          <div class="reading-key-tiers">
+            <span class="rk-tier"><span class="rk-dot" style="background:var(--sev-minimal);border:1px solid var(--border)"></span>minimal</span>
+            <span class="rk-tier"><span class="rk-dot" style="background:var(--sev-low)"></span>low</span>
+            <span class="rk-tier"><span class="rk-dot" style="background:var(--sev-medium)"></span>medium</span>
+            <span class="rk-tier"><span class="rk-dot" style="background:var(--sev-high);border:none"></span>high</span>
+          </div>
+        </div>
+
+        <!-- Collection Analytics toggle -->
+        <div class="ca-toggle-row">
+          <button class="ca-btn active" id="caToggleBtn">Collection Analytics</button>
+        </div>
+
+        <!-- Collection Analytics section -->
+        <div class="ca-section open" id="caSection">
+          <div class="ca-section-header">
+            <span class="ca-section-label">Collection Analytics</span>
+            <div class="ca-dim-filter" id="caDimFilter">
+              <button class="gauge-filter-btn active" data-dim="all">All</button>
+              <button class="gauge-filter-btn" data-dim="temporal">Temporal</button>
+              <button class="gauge-filter-btn" data-dim="spatial">Spatial</button>
+              <button class="gauge-filter-btn" data-dim="linguistic">Linguistic</button>
+            </div>
+          </div>
+          <div class="ca-charts">
+            <div class="ca-chart-card">
+              <div class="ca-dot-grid" id="caIntrinsicGrid"></div>
+              <div class="ca-badge-row">
+                <div class="ca-pct-badge ca-pct-badge--intrinsic" id="caIntrinsicBadge">0%</div>
+                <span class="ca-chart-title">Intrinsic flags</span>
+              </div>
+              <div class="ca-chart-desc">Uncertainty inherent to the object or its history — reflects historical limits of knowledge</div>
+              <div class="ca-dim-bars" id="caIntrinsicBars"></div>
+            </div>
+            <div class="ca-chart-card">
+              <div class="ca-dot-grid" id="caExtrinsicGrid"></div>
+              <div class="ca-badge-row">
+                <div class="ca-pct-badge ca-pct-badge--extrinsic" id="caExtrinsicBadge">0%</div>
+                <span class="ca-chart-title">Extrinsic flags</span>
+              </div>
+              <div class="ca-chart-desc">Uncertainty introduced by cataloguing, schema design, or aggregation — potentially resolvable</div>
+              <div class="ca-dim-bars" id="caExtrinsicBars"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bc-inline-panel" id="bcInlinePanel">
+          <div class="bc-inline-header">
+            <img class="bc-inline-img" id="bcInlineImg" alt="" style="display:none">
+            <div class="bc-inline-header-text">
+              <span class="bc-inline-title" id="bcInlineTitle"></span>
+              <span class="bc-inline-meta" id="bcInlineMeta"></span>
+            </div>
+            <button class="bc-inline-close" id="bcInlineClose">✕</button>
+          </div>
+          <div class="bc-inline-desc">
+            <span class="bc-inline-desc-dot bc-inline-desc-dot--temporal"></span>temporal &nbsp;·&nbsp;
+            <span class="bc-inline-desc-dot bc-inline-desc-dot--spatial"></span>spatial &nbsp;·&nbsp;
+            <span class="bc-inline-desc-dot bc-inline-desc-dot--linguistic"></span>linguistic &nbsp;·&nbsp;
+            <span class="bc-inline-desc-dot bc-inline-desc-dot--dashed"></span>missing &nbsp;·&nbsp;
+            <span class="bc-inline-desc-dot" style="background:var(--unc-5)"></span>complete
+          </div>
+          <div id="bcRecordGrid"></div>
+          <div id="bcRawSection"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<div id="dsTooltip" class="ds-tooltip" style="display: none;"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
